@@ -1,15 +1,15 @@
 name: Build and publish dashboard
 
 # - push: rebuild whenever you change files
-# - schedule: once a day at 8:30 AM IST, with a backup run at 11:30 AM IST in case the
-#   sheet refreshed late. Picks up the published "Extract 1"; any day not yet saved goes to
-#   data/daily/ and the site is republished. A backup run with nothing new does nothing.
+# - schedule: every 30 min from 7:00 to 10:00 AM IST. Picks up the published "Extract 1";
+#   any day not yet saved goes to data/daily/ and the site is republished.
+#   Runs with nothing new do nothing.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 3 * * *'     # 8:30 AM IST
-    - cron: '0 6 * * *'     # 11:30 AM IST (backup)
+    - cron: '30 1 * * *'       # 7:00 AM IST
+    - cron: '0,30 2-4 * * *'   # 7:30, 8:00 ... 10:00 AM IST
   workflow_dispatch:
 
 permissions:
@@ -27,11 +27,11 @@ jobs:
     outputs:
       publish: ${{ steps.decide.outputs.publish }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
